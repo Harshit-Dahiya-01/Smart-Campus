@@ -258,8 +258,8 @@ export const CLUBS = [
 ];
 
 export const QUICK_ACTIONS = [
-  { id: 'events',    label: 'Browse Events',   sub: '12 upcoming',    icon: 'calendar',    href: '#' },
-  { id: 'notices',   label: 'All Notices',     sub: '7 unread',       icon: 'bell',        href: '#' },
+  { id: 'events',    label: 'Browse Events',   sub: '12 upcoming',    icon: 'calendar',    href: 'events.html' },
+  { id: 'notices',   label: 'All Notices',     sub: '7 unread',       icon: 'bell',        href: 'notices.html' },
   { id: 'clubs',     label: 'Explore Clubs',   sub: '24 active',      icon: 'users',       href: '#' },
   { id: 'lost',      label: 'Lost & Found',    sub: '5 recent items', icon: 'search',      href: '#' },
   { id: 'timetable', label: 'My Timetable',    sub: 'View schedule',  icon: 'clock',       href: '#' },

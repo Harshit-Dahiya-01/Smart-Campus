@@ -4,7 +4,6 @@
 // ============================================================
 
 import { initNavbar } from './components/navbar.js';
-import { initDashboard } from './pages/dashboard.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   // Always initialize the navbar (shared across pages)
@@ -14,7 +13,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const page = document.body.dataset.page;
 
   if (page === 'dashboard') {
-    initDashboard();
+    import('./pages/dashboard.js').then(({ initDashboard }) => initDashboard());
+  }
+
+  if (page === 'events') {
+    import('./pages/events.js').then(({ initEvents }) => initEvents());
+  }
+
+  if (page === 'notices') {
+    import('./pages/notices.js').then(({ initNotices }) => initNotices());
   }
 
   // Show a welcome toast on first visit
