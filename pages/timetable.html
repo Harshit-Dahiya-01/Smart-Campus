@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="My Timetable — Weekly class and lab schedule for NIET students on Smart Campus Connect.">
+  <meta name="theme-color" content="#B91C1C">
+  <title>My Timetable | Smart Campus Connect — NIET</title>
+
+  <!-- Preconnect for Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/timetable.css">
+</head>
+<body data-page="timetable">
+
+  <!-- Skip to main content (accessibility) -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+
+    <!-- ── TOP NAVBAR ──────────────────────────────────────── -->
+    <header class="navbar" role="banner">
+      <div class="navbar__left">
+        <button
+          class="navbar__hamburger"
+          id="hamburger-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="sidebar"
+          aria-label="Open navigation menu"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+
+        <a href="dashboard.html" class="navbar__brand" aria-label="Smart Campus Connect – Home">
+          <div class="navbar__logo-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <span class="navbar__logo-text">Smart Campus</span>
+        </a>
+      </div>
+
+      <div class="navbar__search" role="search">
+        <div class="navbar__search-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </div>
+        <input
+          class="navbar__search-input"
+          type="search"
+          placeholder="Search events, clubs, notices…"
+          aria-label="Search the campus platform"
+          id="global-search"
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="navbar__actions">
+        <span id="live-clock" class="live-clock-display" aria-label="Current time" aria-live="off"></span>
+
+        <button class="navbar__notif-btn" type="button" aria-label="Notifications — 3 unread">
+          <div class="navbar__notif-badge" aria-hidden="true"></div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </button>
+
+        <div class="navbar__avatar" role="button" tabindex="0" aria-label="Student profile menu" aria-haspopup="true">
+          <div class="navbar__avatar-img" aria-hidden="true">
+            <span class="navbar__avatar-initials">PS</span>
+          </div>
+          <div class="navbar__avatar-info">
+            <span class="navbar__avatar-name" id="navbar-student-name">Priya Sharma</span>
+            <span class="navbar__avatar-role" id="navbar-student-role">CSE, 3rd Year</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── APP BODY ───────────────────────────────────────── -->
+    <div class="app-body">
+      <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+      <!-- ── LEFT SIDEBAR ─────────────────────────────────── -->
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <nav class="sidebar__nav" aria-label="Campus platform navigation">
+          <p class="sidebar__group-label">Main</p>
+          <ul role="list">
+            <li>
+              <a href="dashboard.html" class="sidebar__link" id="nav-dashboard">
+                <span class="sidebar__link-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                    <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                  </svg>
+                </span>
+                Dashboard
+              </a>
+            </li>
+            <li>
+              <a href="events.html" class="sidebar__link" id="nav-events">
+                <span class="sidebar__link-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                </span>
+                Events
+                <span class="sidebar__link-badge" aria-label="12 events">12</span>
+              </a>
+            </li>
+            <li>
+              <a href="notices.html" class="sidebar__link" id="nav-notices">
+                <span class="sidebar__link-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                  </svg>
+                </span>
+                Notices
+                <span class="sidebar__link-badge" aria-label="7 unread notices">7</span>
+              </a>
+            </li>
+            <li>
+              <a href="clubs.html" class="sidebar__link" id="nav-clubs">
+                <span class="sidebar__link-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                </span>
+                Clubs
+              </a>
+            </li>
+          </ul>
+
+          <p class="sidebar__group-label">Campus</p>
+          <ul role="list">
+            <li>
+              <a href="timetable.html" class="sidebar__link is-active" aria-current="page" id="nav-timetable">
+                <span class="sidebar__link-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </span>
+                Timetable
+              </a>
+            </li>
+            <li>
+              <a href="resources.html" class="sidebar__link" id="nav-resources">
+                <span class="sidebar__link-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                  </svg>
+                </span>
+                Resources
+              </a>
+            </li>
+            <li>
+              <a href="lost-found.html" class="sidebar__link" id="nav-lost-found">
+                <span class="sidebar__link-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  </svg>
+                </span>
+                Lost &amp; Found
+                <span class="sidebar__link-badge" aria-label="3 items">3</span>
+              </a>
+            </li>
+          </ul>
+
+          <p class="sidebar__group-label">Personal</p>
+          <ul role="list">
+            <li>
+              <a href="profile.html" class="sidebar__link" id="nav-profile">
+                <span class="sidebar__link-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </span>
+                My Profile
+              </a>
+            </li>
+            <li>
+              <a href="settings.html" class="sidebar__link" id="nav-settings">
+                <span class="sidebar__link-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                  </svg>
+                </span>
+                Settings
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar__footer">
+          <div class="sidebar__user-card">
+            <div class="sidebar__user-avatar" aria-hidden="true">PS</div>
+            <div class="sidebar__user-info">
+              <div class="sidebar__user-name" id="sidebar-user-name">Priya Sharma</div>
+              <div class="sidebar__user-id" id="sidebar-user-id">2200980100047</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ══════════════════════════════════════════════════
+           MAIN TIMETABLE CONTENT
+           ══════════════════════════════════════════════════ -->
+      <main class="main-content" id="main-content" aria-label="Timetable page content">
+
+        <!-- Page Header -->
+        <section class="tt-header" aria-label="Timetable header">
+          <div class="tt-header__text">
+            <h1 class="tt-header__title">My Timetable</h1>
+            <p class="tt-header__subtitle" id="tt-subtitle">
+              Computer Science &amp; Engineering · 3rd Year · 5th Semester — Weekly Class &amp; Lab Schedule
+            </p>
+          </div>
+          <div class="tt-header__badge" id="tt-today-badge">
+            <!-- Rendered by timetable.js -->
+          </div>
+        </section>
+
+        <!-- Summary Stats -->
+        <section class="tt-summary" id="tt-summary" aria-label="Schedule overview">
+          <!-- Rendered by timetable.js -->
+        </section>
+
+        <!-- Day & Type Filters -->
+        <section class="tt-controls" aria-label="Filter timetable">
+          <div class="tt-day-tabs" id="tt-day-tabs" role="tablist" aria-label="Day of week">
+            <!-- Rendered by timetable.js -->
+          </div>
+          <div class="tt-type-filters" id="tt-type-filters" role="group" aria-label="Session type filters">
+            <!-- Rendered by timetable.js -->
+          </div>
+        </section>
+
+        <!-- Timetable Content -->
+        <section class="tt-schedule-section" aria-label="Weekly schedule">
+          <div id="tt-schedule-container">
+            <!-- Rendered by timetable.js -->
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       CLASS DETAILS & NOTE MODAL
+       ══════════════════════════════════════════════════════ -->
+  <div
+    class="modal-backdrop"
+    id="tt-modal-backdrop"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tt-modal-title"
+  >
+    <div class="modal tt-modal" id="tt-modal">
+      <button class="modal__close" id="tt-modal-close" type="button" aria-label="Close class details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <div class="tt-modal__header" id="tt-modal-header"></div>
+
+      <div class="tt-modal__body">
+        <div class="tt-modal__tags" id="tt-modal-tags"></div>
+        <h2 class="tt-modal__title" id="tt-modal-title"></h2>
+        <div class="tt-modal__details" id="tt-modal-details"></div>
+
+        <form class="tt-note-form" id="tt-note-form">
+          <label class="tt-note-form__label" for="tt-note-input">
+            Personal Class Note / Reminder
+          </label>
+          <textarea
+            class="tt-note-form__textarea"
+            id="tt-note-input"
+            rows="3"
+            placeholder="e.g., Bring lab record, submit assignment unit 3…"
+          ></textarea>
+          <div class="tt-note-form__actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="tt-note-clear">Clear Note</button>
+            <button type="submit" class="btn btn-primary btn-sm">Save Note</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

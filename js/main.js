@@ -3,11 +3,17 @@
 // Bootstraps all page components and utilities
 // ============================================================
 
+import { initTheme } from './components/theme.js';
 import { initNavbar } from './components/navbar.js';
+import { initGlobalSearch } from './components/global-search.js';
+import { initNotifications } from './components/notifications.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Always initialize the navbar (shared across pages)
+  // Always initialize theme, navbar, global search, and notifications (shared across pages)
+  initTheme();
   initNavbar();
+  initGlobalSearch();
+  initNotifications();
 
   // Page-specific initialization based on body data attribute
   const page = document.body.dataset.page;
@@ -22,6 +28,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (page === 'notices') {
     import('./pages/notices.js').then(({ initNotices }) => initNotices());
+  }
+
+  if (page === 'clubs') {
+    import('./pages/clubs.js').then(({ initClubs }) => initClubs());
+  }
+
+  if (page === 'lost-found') {
+    import('./pages/lost-found.js').then(({ initLostFound }) => initLostFound());
+  }
+
+  if (page === 'profile') {
+    import('./pages/profile.js').then(({ initProfile }) => initProfile());
+  }
+
+  if (page === 'settings') {
+    import('./pages/settings.js').then(({ initSettings }) => initSettings());
+  }
+
+  if (page === 'timetable') {
+    import('./pages/timetable.js').then(({ initTimetable }) => initTimetable());
+  }
+
+  if (page === 'resources') {
+    import('./pages/resources.js').then(({ initResources }) => initResources());
   }
 
   // Show a welcome toast on first visit

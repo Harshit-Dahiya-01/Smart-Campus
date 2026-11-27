@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore student clubs and communities at NIET — coding, robotics, AI/ML, cultural, photography, entrepreneurship and sports on Smart Campus Connect.">
+  <meta name="theme-color" content="#B91C1C">
+  <title>Clubs &amp; Communities | Smart Campus Connect — NIET</title>
+
+  <!-- Preconnect for Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/clubs.css">
+</head>
+<body data-page="clubs">
+
+  <!-- Skip to main content (accessibility) -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ═══════════════════════════════════════════════════════
+       APP SHELL
+       ═══════════════════════════════════════════════════════ -->
+  <div class="app-shell">
+
+    <!-- ── TOP NAVBAR ──────────────────────────────────────── -->
+    <header class="navbar" role="banner">
+
+      <!-- Left: Brand + Hamburger -->
+      <div class="navbar__left">
+        <button
+          class="navbar__hamburger"
+          id="hamburger-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="sidebar"
+          aria-label="Open navigation menu"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+
+        <a href="dashboard.html" class="navbar__brand" aria-label="Smart Campus Connect – Home">
+          <div class="navbar__logo-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <span class="navbar__logo-text">Smart Campus</span>
+        </a>
+      </div>
+
+      <!-- Center: Search bar -->
+      <div class="navbar__search" role="search">
+        <div class="navbar__search-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </div>
+        <input
+          class="navbar__search-input"
+          type="search"
+          placeholder="Search events, clubs, notices…"
+          aria-label="Search the campus platform"
+          id="global-search"
+          autocomplete="off"
+        >
+      </div>
+
+      <!-- Right: Clock + Notifications + Avatar -->
+      <div class="navbar__actions">
+        <span id="live-clock" class="live-clock-display" aria-label="Current time" aria-live="off"></span>
+
+        <button class="navbar__notif-btn" type="button" aria-label="Notifications — 3 unread">
+          <div class="navbar__notif-badge" aria-hidden="true"></div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </button>
+
+        <div class="navbar__avatar" role="button" tabindex="0" aria-label="Student profile menu" aria-haspopup="true">
+          <div class="navbar__avatar-img" aria-hidden="true">
+            <span class="navbar__avatar-initials">PS</span>
+          </div>
+          <div class="navbar__avatar-info">
+            <span class="navbar__avatar-name" id="navbar-student-name">Priya Sharma</span>
+            <span class="navbar__avatar-role" id="navbar-student-role">CSE, 3rd Year</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── APP BODY (Sidebar + Content) ───────────────────── -->
+    <div class="app-body">
+
+      <!-- SIDEBAR OVERLAY (mobile) -->
+      <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+      <!-- ── LEFT SIDEBAR ─────────────────────────────────── -->
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <nav class="sidebar__nav" aria-label="Campus platform navigation">
+
+          <!-- Main -->
+          <p class="sidebar__group-label">Main</p>
+          <ul role="list">
+            <li>
+              <a href="dashboard.html" class="sidebar__link" id="nav-dashboard">
+                <span class="sidebar__link-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                    <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                  </svg>
+                </span>
+                Dashboard
+              </a>
+            </li>
+            <li>
+              <a href="events.html" class="sidebar__link" id="nav-events">
+                <span class="sidebar__link-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                </span>
+                Events
+                <span class="sidebar__link-badge" aria-label="12 events">12</span>
+              </a>
+            </li>
+            <li>
+              <a href="notices.html" class="sidebar__link" id="nav-notices">
+                <span class="sidebar__link-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                  </svg>
+                </span>
+                Notices
+                <span class="sidebar__link-badge" aria-label="7 unread notices">7</span>
+              </a>
+            </li>
+            <li>
+              <a href="clubs.html" class="sidebar__link is-active" aria-current="page" id="nav-clubs">
+                <span class="sidebar__link-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                </span>
+                Clubs
+              </a>
+            </li>
+          </ul>
+
+          <!-- Campus -->
+          <p class="sidebar__group-label">Campus</p>
+          <ul role="list">
+            <li>
+              <a href="timetable.html" class="sidebar__link" id="nav-timetable">
+                <span class="sidebar__link-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </span>
+                Timetable
+              </a>
+            </li>
+            <li>
+              <a href="resources.html" class="sidebar__link" id="nav-resources">
+                <span class="sidebar__link-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                  </svg>
+                </span>
+                Resources
+              </a>
+            </li>
+            <li>
+              <a href="lost-found.html" class="sidebar__link" id="nav-lost-found">
+                <span class="sidebar__link-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  </svg>
+                </span>
+                Lost &amp; Found
+                <span class="sidebar__link-badge" aria-label="3 items">3</span>
+              </a>
+            </li>
+          </ul>
+
+          <!-- Personal -->
+          <p class="sidebar__group-label">Personal</p>
+          <ul role="list">
+            <li>
+              <a href="profile.html" class="sidebar__link" id="nav-profile">
+                <span class="sidebar__link-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </span>
+                My Profile
+              </a>
+            </li>
+            <li>
+              <a href="settings.html" class="sidebar__link" id="nav-settings">
+                <span class="sidebar__link-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                  </svg>
+                </span>
+                Settings
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Sidebar footer — student card -->
+        <div class="sidebar__footer">
+          <div class="sidebar__user-card">
+            <div class="sidebar__user-avatar" aria-hidden="true">PS</div>
+            <div class="sidebar__user-info">
+              <div class="sidebar__user-name" id="sidebar-user-name">Priya Sharma</div>
+              <div class="sidebar__user-id" id="sidebar-user-id">2200980100047</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ══════════════════════════════════════════════════
+           MAIN CLUBS CONTENT
+           ══════════════════════════════════════════════════ -->
+      <main class="main-content" id="main-content" aria-label="Clubs and Communities content">
+
+        <!-- ── PAGE HEADER ───────────────────────────────── -->
+        <section class="clubs-page-header" aria-label="Clubs header">
+          <div class="clubs-page-header__text">
+            <h1 class="clubs-page-header__title">Clubs &amp; Communities</h1>
+            <p class="clubs-page-header__subtitle">
+              Find your community, explore your interests and connect with like-minded students.
+            </p>
+          </div>
+          <!-- Page-level search -->
+          <div class="clubs-search-bar" role="search">
+            <div class="clubs-search-bar__icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </div>
+            <input
+              class="clubs-search-bar__input"
+              type="search"
+              id="clubs-search"
+              placeholder="Search clubs and communities…"
+              aria-label="Search clubs and communities"
+              autocomplete="off"
+            >
+            <button class="clubs-search-bar__clear" id="clubs-search-clear" type="button"
+                    aria-label="Clear search" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- ── CATEGORY FILTERS ──────────────────────────── -->
+        <section class="clubs-filters" aria-label="Filter clubs by category">
+          <div class="clubs-filters__inner" role="group" aria-label="Club category filters" id="clubs-category-filters">
+            <!-- Rendered by clubs.js -->
+          </div>
+          <p class="clubs-filters__count" id="clubs-count" aria-live="polite">
+            <!-- Updated by JS -->
+          </p>
+        </section>
+
+        <!-- ── FEATURED CLUB ─────────────────────────────── -->
+        <section aria-labelledby="featured-club-heading" id="featured-club-section">
+          <h2 class="sr-only" id="featured-club-heading">Featured Club</h2>
+          <div id="featured-club-card">
+            <!-- Rendered by clubs.js -->
+          </div>
+        </section>
+
+        <!-- ── CLUB DIRECTORY GRID ───────────────────────── -->
+        <section aria-labelledby="club-directory-heading" class="clubs-directory-section">
+          <div class="section-header">
+            <h2 class="section-title" id="club-directory-heading">
+              <span class="section-title-dot" aria-hidden="true"></span>
+              <span id="clubs-grid-heading">All Clubs</span>
+            </h2>
+          </div>
+          <div class="clubs-directory-grid" id="clubs-directory-grid" role="list" aria-label="Campus clubs directory">
+            <!-- Rendered by clubs.js -->
+          </div>
+
+          <!-- Empty state -->
+          <div class="clubs-empty" id="clubs-empty" hidden aria-live="polite">
+            <div class="clubs-empty__icon" aria-hidden="true">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <p class="clubs-empty__title">No clubs found</p>
+            <p class="clubs-empty__sub">Try adjusting your search or selected category.</p>
+            <button class="btn btn-secondary btn-sm" id="clubs-clear-filters" type="button">Clear filters</button>
+          </div>
+        </section>
+
+        <!-- ── MY CLUBS ──────────────────────────────────── -->
+        <section aria-labelledby="my-clubs-heading" class="my-clubs-section" id="my-clubs-section">
+          <div class="section-header">
+            <h2 class="section-title" id="my-clubs-heading">
+              <span class="section-title-dot" aria-hidden="true"></span>
+              My Clubs
+            </h2>
+            <span class="my-clubs-badge" id="my-clubs-count">0 joined</span>
+          </div>
+          <div class="my-clubs__list" id="my-clubs-list" role="list">
+            <!-- Rendered by clubs.js -->
+          </div>
+        </section>
+
+      </main><!-- /main-content -->
+
+    </div><!-- /app-body -->
+
+  </div><!-- /app-shell -->
+
+  <!-- ══════════════════════════════════════════════════════
+       CLUB DETAILS MODAL
+       ══════════════════════════════════════════════════════ -->
+  <div
+    class="modal-backdrop"
+    id="club-modal-backdrop"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-club-title"
+  >
+    <div class="modal club-modal" id="club-modal">
+      <button class="modal__close" id="club-modal-close" type="button" aria-label="Close club details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <!-- Modal cover -->
+      <div class="club-modal__cover" id="club-modal-cover" aria-hidden="true"></div>
+
+      <!-- Modal body -->
+      <div class="club-modal__body">
+        <div class="club-modal__header-row">
+          <div class="club-modal__logo" id="club-modal-logo" aria-hidden="true"></div>
+          <div class="club-modal__tags" id="club-modal-tags"></div>
+        </div>
+
+        <h2 class="club-modal__title" id="modal-club-title"></h2>
+        <p class="club-modal__description" id="club-modal-description"></p>
+
+        <!-- Membership Info Grid -->
+        <div class="club-modal__info-grid" id="club-modal-info"></div>
+
+        <!-- Activities -->
+        <div class="club-modal__section">
+          <h3 class="club-modal__section-title">Key Activities</h3>
+          <ul class="club-modal__activities" id="club-modal-activities"></ul>
+        </div>
+
+        <!-- Upcoming Club Events -->
+        <div class="club-modal__section">
+          <h3 class="club-modal__section-title">Upcoming Club Events</h3>
+          <div class="club-modal__events" id="club-modal-events"></div>
+        </div>
+
+        <!-- Modal Actions -->
+        <div class="club-modal__actions" id="club-modal-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript entry — ES module -->
+  <script type="module" src="../js/main.js"></script>
+
+</body>
+</html>

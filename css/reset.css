@@ -17,8 +17,8 @@ html {
   text-size-adjust: 100%;
   /* Remove 300ms tap delay on touch devices */
   touch-action: manipulation;
-  /* Prevent horizontal overflow globally */
-  overflow-x: hidden;
+  /* Prevent horizontal overflow without breaking position: sticky */
+  overflow-x: clip;
 }
 
 body {

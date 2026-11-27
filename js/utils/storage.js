@@ -24,6 +24,16 @@ export const Storage = {
     }
   },
 
+  getArray(key, fallback = []) {
+    const val = this.get(key, null);
+    return Array.isArray(val) ? val : fallback;
+  },
+
+  getUniqueIds(key, fallback = []) {
+    const arr = this.getArray(key, fallback);
+    return [...new Set(arr)];
+  },
+
   remove(key) {
     localStorage.removeItem(PREFIX + key);
   },

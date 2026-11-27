@@ -8,13 +8,12 @@
 import { getIcon } from '../utils/icons.js';
 import { Storage } from '../utils/storage.js';
 import { Toast } from '../components/toast.js';
-import { STUDENT } from '../data/sample-data.js';
 
 // ── Helpers ────────────────────────────────────────────────
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
 
 // ── Notices data (10 realistic NIET notices, 2026-27) ──────
-const NOTICES = [
+export const NOTICES = [
   {
     id: 1,
     title: 'End-Semester Examination Schedule — December 2026',
@@ -175,7 +174,7 @@ let openNoticeId    = null;
 
 // ── Filtered list ───────────────────────────────────────────
 function getFiltered() {
-  const bookmarks = Storage.get('bookmarked_notices', []);
+  const bookmarks = Storage.getUniqueIds('bookmarked_notices');
   return NOTICES.filter(n => {
     if (showBookmarks && !bookmarks.includes(n.id)) return false;
     if (activeCategory !== 'All' && n.category !== activeCategory) return false;
@@ -234,7 +233,7 @@ function renderNotices() {
   if (!list) return;
 
   const filtered  = getFiltered();
-  const bookmarks = Storage.get('bookmarked_notices', []);
+  const bookmarks = Storage.getUniqueIds('bookmarked_notices');
 
   if (countEl) {
     countEl.textContent = filtered.length === NOTICES.length
@@ -318,7 +317,7 @@ function openModal(noticeId) {
 
   const backdrop = $('#notice-modal-backdrop');
   const cfg      = PRIORITY_CONFIG[n.priority];
-  const bookmarks = Storage.get('bookmarked_notices', []);
+  const bookmarks = Storage.getUniqueIds('bookmarked_notices');
   const isBookmarked = bookmarks.includes(n.id);
 
   // Header stripe
@@ -420,7 +419,7 @@ function toggleBookmark(noticeId) {
   const n = NOTICES.find(x => x.id === noticeId);
   if (!n) return;
 
-  const bookmarks = Storage.get('bookmarked_notices', []);
+  const bookmarks = Storage.getUniqueIds('bookmarked_notices');
   const idx = bookmarks.indexOf(noticeId);
   if (idx === -1) {
     bookmarks.push(noticeId);
@@ -434,35 +433,6 @@ function toggleBookmark(noticeId) {
 
   renderNotices();
   if (openNoticeId === noticeId) openModal(noticeId);
-}
-
-// ── Live clock ──────────────────────────────────────────────
-function startLiveClock() {
-  const clockEl = $('#live-clock');
-  if (!clockEl) return;
-  const update = () => {
-    clockEl.textContent = new Date().toLocaleTimeString('en-IN', {
-      hour: '2-digit', minute: '2-digit', hour12: true,
-    });
-  };
-  update();
-  setInterval(update, 1000);
-}
-
-// ── Render student info ─────────────────────────────────────
-function renderStudentInfo() {
-  const sidebarName = $('#sidebar-user-name');
-  const sidebarId   = $('#sidebar-user-id');
-  if (sidebarName) sidebarName.textContent = STUDENT.name;
-  if (sidebarId)   sidebarId.textContent   = STUDENT.rollNo;
-
-  document.querySelectorAll('.navbar__avatar-initials').forEach(el => {
-    el.textContent = STUDENT.initials;
-  });
-  const navName = $('#navbar-student-name');
-  const navRole = $('#navbar-student-role');
-  if (navName) navName.textContent = STUDENT.name;
-  if (navRole) navRole.textContent = `${STUDENT.branch}, ${STUDENT.year}`;
 }
 
 // ── Attach all event handlers ───────────────────────────────
@@ -558,12 +528,10 @@ function attachHandlers() {
 // ── Public initializer ──────────────────────────────────────
 export function initNotices() {
   try {
-    renderStudentInfo();
     renderCategoryFilters();
     renderPriorityFilters();
     renderNotices();
     attachHandlers();
-    startLiveClock();
   } catch (err) {
     console.error('[Notices] Initialization error:', err);
   }

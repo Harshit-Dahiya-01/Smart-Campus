@@ -6,7 +6,6 @@
 import { getIcon } from '../utils/icons.js';
 import {
   STUDENT,
-  STATS,
   EVENTS,
   ANNOUNCEMENTS,
   CLUBS,
@@ -14,6 +13,9 @@ import {
   LOST_FOUND_ITEMS,
   UPCOMING_SCHEDULE,
 } from '../data/sample-data.js';
+import { ALL_EVENTS } from './events.js';
+import { NOTICES } from './notices.js';
+import { CLUBS_DATA, getJoinedClubs } from './clubs.js';
 import { Storage } from '../utils/storage.js';
 import { Toast } from '../components/toast.js';
 
@@ -69,10 +71,58 @@ function renderWelcomeBanner() {
   `;
 }
 
-// ── Stats Grid ─────────────────────────────────────────────
+// ── Stats Grid (Live from LocalStorage & Data) ──────────────
 function renderStats() {
   const container = $('#stats-grid');
   if (!container) return;
+
+  const registeredCount = Storage.getUniqueIds('registered_events').length;
+  const unreadNoticesCount = NOTICES.filter(n => n.unread).length;
+  const bookmarkedCount = Storage.getUniqueIds('bookmarked_notices').length;
+  const joinedClubsCount = getJoinedClubs().length;
+
+  const liveStats = [
+    {
+      id: 'events',
+      label: 'Upcoming Events',
+      value: String(ALL_EVENTS.length),
+      sub: `${registeredCount} registered by you`,
+      trend: `${registeredCount} joined`,
+      trendDir: 'up',
+      icon: 'calendar',
+      iconColor: 'red',
+    },
+    {
+      id: 'notices',
+      label: 'Unread Notices',
+      value: String(unreadNoticesCount),
+      sub: `${bookmarkedCount} bookmarked`,
+      trend: `${NOTICES.length} total`,
+      trendDir: 'up',
+      icon: 'bell',
+      iconColor: 'yellow',
+    },
+    {
+      id: 'clubs',
+      label: 'Active Clubs',
+      value: String(CLUBS_DATA.length),
+      sub: `${joinedClubsCount} joined by you`,
+      trend: `${joinedClubsCount} active`,
+      trendDir: 'neutral',
+      icon: 'users',
+      iconColor: 'blue',
+    },
+    {
+      id: 'students',
+      label: 'Campus Students',
+      value: '8,200+',
+      sub: 'Across all branches',
+      trend: 'Active',
+      trendDir: 'neutral',
+      icon: 'users',
+      iconColor: 'green',
+    },
+  ];
 
   const iconColorClass = {
     red: 'stat-card__icon--red',
@@ -86,7 +136,7 @@ function renderStats() {
     neutral: '',
   };
 
-  container.innerHTML = STATS.map(s => `
+  container.innerHTML = liveStats.map(s => `
     <article class="stat-card" aria-label="${s.label}: ${s.value}">
       <div class="stat-card__header">
         <div class="stat-card__icon ${iconColorClass[s.iconColor] || ''}">
@@ -164,11 +214,11 @@ function renderClubs() {
   const container = $('#clubs-grid');
   if (!container) return;
 
-  // Load join state from LocalStorage
-  const joinedClubs = Storage.get('joined_clubs', []);
+  // Load join state from LocalStorage (seeded consistently via getJoinedClubs)
+  const joinedClubs = getJoinedClubs();
 
   container.innerHTML = CLUBS.map(club => {
-    const isJoined = joinedClubs.includes(club.id) || club.joined;
+    const isJoined = joinedClubs.includes(club.id);
     return `
       <article class="club-card" data-club-id="${club.id}">
         <div class="club-card__header">
@@ -235,11 +285,41 @@ function renderUpcomingSchedule() {
 }
 
 // ── Right Panel: Lost & Found ───────────────────────────────
+const LF_CATEGORY_ICONS = {
+  'Electronics':   'headphones',
+  'Books & Notes': 'book-open',
+  'Accessories':   'briefcase',
+  'ID Cards':      'credit-card',
+  'Other':         'search',
+};
+
+function formatShortDate(dateStr) {
+  if (!dateStr) return '—';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+    const d = new Date(dateStr + 'T00:00:00');
+    if (!Number.isNaN(d.getTime())) {
+      return d.toLocaleDateString('en-IN', { month: 'short', day: '2-digit' });
+    }
+  }
+  return dateStr;
+}
+
 function renderLostFound() {
   const container = $('#lost-found-list');
   if (!container) return;
 
-  container.innerHTML = LOST_FOUND_ITEMS.map(item => `
+  const storedItems = Storage.getArray('lost_found_items', []);
+  const items = storedItems.length > 0
+    ? storedItems.slice(0, 3).map(item => ({
+        name: item.name,
+        location: item.location,
+        date: formatShortDate(item.date),
+        status: item.status === 'resolved' ? 'found' : (item.status || item.type || 'lost'),
+        icon: LF_CATEGORY_ICONS[item.category] || 'search',
+      }))
+    : LOST_FOUND_ITEMS;
+
+  container.innerHTML = items.map(item => `
     <div class="lost-found-item">
       <div class="lost-found-item__icon">${getIcon(item.icon, 20)}</div>
       <div>
@@ -257,25 +337,6 @@ function renderLostFound() {
   `).join('');
 }
 
-// ── Set student info in sidebar & navbar ────────────────────
-function renderStudentInfo() {
-  // Sidebar footer
-  const sidebarName = $('#sidebar-user-name');
-  const sidebarId = $('#sidebar-user-id');
-  if (sidebarName) sidebarName.textContent = STUDENT.name;
-  if (sidebarId)   sidebarId.textContent = STUDENT.rollNo;
-
-  // Navbar avatar initials
-  const navbarInitials = $$('.navbar__avatar-initials');
-  navbarInitials.forEach(el => { el.textContent = STUDENT.initials; });
-
-  // Navbar name / role
-  const navName = $('#navbar-student-name');
-  const navRole = $('#navbar-student-role');
-  if (navName) navName.textContent = STUDENT.name;
-  if (navRole) navRole.textContent = `${STUDENT.branch}, ${STUDENT.year}`;
-}
-
 // ── Event delegation for interactive elements ───────────────
 function attachEventHandlers() {
   document.addEventListener('click', e => {
@@ -285,7 +346,7 @@ function attachEventHandlers() {
 
     if (action === 'join-club') {
       const clubId = parseInt(btn.dataset.id, 10);
-      const joinedClubs = Storage.get('joined_clubs', []);
+      const joinedClubs = getJoinedClubs();
       const isJoined = btn.classList.toggle('is-joined');
       btn.setAttribute('aria-pressed', isJoined);
 
@@ -302,12 +363,13 @@ function attachEventHandlers() {
         Toast.show(`Left ${club?.name || 'the club'}.`, 'info');
       }
 
-      Storage.set('joined_clubs', joinedClubs);
+      Storage.set('joined_clubs', [...new Set(joinedClubs)]);
+      renderStats();
     }
 
     if (action === 'register') {
       const eventId = parseInt(btn.dataset.id, 10);
-      const registeredEvents = Storage.get('registered_events', []);
+      const registeredEvents = Storage.getUniqueIds('registered_events');
       if (!registeredEvents.includes(eventId)) {
         registeredEvents.push(eventId);
         Storage.set('registered_events', registeredEvents);
@@ -317,11 +379,16 @@ function attachEventHandlers() {
         btn.classList.add('btn-primary');
         btn.classList.remove('btn-secondary');
         btn.disabled = true;
+        renderStats();
       }
     }
 
-    if (action === 'view-events' || action === 'view-notices') {
-      Toast.show('Navigation coming in Phase 2!', 'info');
+    if (action === 'view-events') {
+      window.location.href = 'events.html';
+    }
+
+    if (action === 'view-notices') {
+      window.location.href = 'notices.html';
     }
   });
 
@@ -337,7 +404,7 @@ function attachEventHandlers() {
   });
 
   // Restore registered events from LocalStorage
-  const registeredEvents = Storage.get('registered_events', []);
+  const registeredEvents = Storage.getUniqueIds('registered_events');
   EVENTS.forEach(ev => {
     if (registeredEvents.includes(ev.id)) {
       const btn = $(`[data-action="register"][data-id="${ev.id}"]`);
@@ -351,21 +418,6 @@ function attachEventHandlers() {
   });
 }
 
-// ── Live clock in navbar ────────────────────────────────────
-function startLiveClock() {
-  const clockEl = $('#live-clock');
-  if (!clockEl) return;
-
-  const update = () => {
-    const now = new Date();
-    clockEl.textContent = now.toLocaleTimeString('en-IN', {
-      hour: '2-digit', minute: '2-digit', hour12: true,
-    });
-  };
-  update();
-  setInterval(update, 1000);
-}
-
 // ── Dashboard initializer ───────────────────────────────────
 export function initDashboard() {
   try {
@@ -377,9 +429,7 @@ export function initDashboard() {
     renderQuickActions();
     renderUpcomingSchedule();
     renderLostFound();
-    renderStudentInfo();
     attachEventHandlers();
-    startLiveClock();
   } catch (err) {
     console.error('[Dashboard] Initialization error:', err);
   }

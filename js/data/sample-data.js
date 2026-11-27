@@ -4,15 +4,23 @@
 // All student details and campus data are FICTIONAL / DEMO only.
 // ============================================================
 
-export const STUDENT = {
+import { Storage } from '../utils/storage.js';
+
+export const DEFAULT_STUDENT = {
   name: 'Priya Sharma',
   initials: 'PS',
   rollNo: '2200980100047',
   branch: 'Computer Science & Engineering',
   year: '3rd Year',
   semester: '5th Semester',
+  email: 'priya.sharma.demo@niet.ac.in',
   college: 'NIET — Noida Institute of Engineering & Technology',
   avatar: null,
+};
+
+export const STUDENT = {
+  ...DEFAULT_STUDENT,
+  ...(Storage.get('student_profile', {}) || {}),
 };
 
 export const STATS = [
@@ -260,11 +268,11 @@ export const CLUBS = [
 export const QUICK_ACTIONS = [
   { id: 'events',    label: 'Browse Events',   sub: '12 upcoming',    icon: 'calendar',    href: 'events.html' },
   { id: 'notices',   label: 'All Notices',     sub: '7 unread',       icon: 'bell',        href: 'notices.html' },
-  { id: 'clubs',     label: 'Explore Clubs',   sub: '24 active',      icon: 'users',       href: '#' },
-  { id: 'lost',      label: 'Lost & Found',    sub: '5 recent items', icon: 'search',      href: '#' },
-  { id: 'timetable', label: 'My Timetable',    sub: 'View schedule',  icon: 'clock',       href: '#' },
-  { id: 'profile',   label: 'My Profile',      sub: 'View & edit',    icon: 'user',        href: '#' },
-  { id: 'resources', label: 'Resources',       sub: 'Notes & PDFs',   icon: 'book-open',   href: '#' },
+  { id: 'clubs',     label: 'Explore Clubs',   sub: '24 active',      icon: 'users',       href: 'clubs.html' },
+  { id: 'lost',      label: 'Lost & Found',    sub: '8 recent items', icon: 'search',      href: 'lost-found.html' },
+  { id: 'timetable', label: 'My Timetable',    sub: 'View schedule',  icon: 'clock',       href: 'timetable.html' },
+  { id: 'profile',   label: 'My Profile',      sub: 'View & edit',    icon: 'user',        href: 'profile.html' },
+  { id: 'resources', label: 'Resources',       sub: 'Notes & PDFs',   icon: 'book-open',   href: 'resources.html' },
   { id: 'contact',   label: 'Help & Support',  sub: 'Contact admin',  icon: 'help-circle', href: '#' },
 ];
 

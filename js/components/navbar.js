@@ -1,11 +1,48 @@
 // ============================================================
 // Smart Campus Connect — Navbar Component
-// Handles: hamburger toggle, sidebar overlay, search
+// Handles: hamburger toggle, sidebar overlay, active link,
+//          student info sync, live clock
 // ============================================================
 
-import { getIcon } from '../utils/icons.js';
+import { STUDENT } from '../data/sample-data.js';
+
+export function renderStudentInfo() {
+  const sidebarName = document.getElementById('sidebar-user-name');
+  const sidebarId   = document.getElementById('sidebar-user-id');
+  const sidebarAva  = document.querySelector('.sidebar__user-avatar');
+  if (sidebarName) sidebarName.textContent = STUDENT.name;
+  if (sidebarId)   sidebarId.textContent   = STUDENT.rollNo;
+  if (sidebarAva)  sidebarAva.textContent  = STUDENT.initials;
+
+  document.querySelectorAll('.navbar__avatar-initials').forEach(el => {
+    el.textContent = STUDENT.initials;
+  });
+
+  const navName = document.getElementById('navbar-student-name');
+  const navRole = document.getElementById('navbar-student-role');
+  if (navName) navName.textContent = STUDENT.name;
+  if (navRole) navRole.textContent = `${STUDENT.branch}, ${STUDENT.year}`;
+}
+
+function startLiveClock() {
+  const clockEl = document.getElementById('live-clock');
+  if (!clockEl) return;
+
+  const update = () => {
+    clockEl.textContent = new Date().toLocaleTimeString('en-IN', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    });
+  };
+  update();
+  setInterval(update, 1000);
+}
 
 export function initNavbar() {
+  renderStudentInfo();
+  startLiveClock();
+
   const hamburger = document.getElementById('hamburger-btn');
   const sidebar   = document.getElementById('sidebar');
   const overlay   = document.getElementById('sidebar-overlay');

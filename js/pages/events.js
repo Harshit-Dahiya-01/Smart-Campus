@@ -6,7 +6,7 @@
 import { getIcon } from '../utils/icons.js';
 import { Storage } from '../utils/storage.js';
 import { Toast } from '../components/toast.js';
-import { STUDENT, EVENTS } from '../data/sample-data.js';
+import { EVENTS } from '../data/sample-data.js';
 
 // ── Helpers ────────────────────────────────────────────────
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
@@ -20,7 +20,7 @@ const BADGE_MAP = {
 };
 
 // ── Extended events data (8 events across categories) ──────
-const ALL_EVENTS = [
+export const ALL_EVENTS = [
   ...EVENTS,
   {
     id: 6,
@@ -164,7 +164,7 @@ function renderFeatured() {
   }
   section.hidden = false;
 
-  const registeredEvents = Storage.get('registered_events', []);
+  const registeredEvents = Storage.getUniqueIds('registered_events');
   const isRegistered = registeredEvents.includes(featured.id);
   const gradient = CATEGORY_GRADIENTS[featured.category] || CATEGORY_GRADIENTS.Technical;
   const icon = CATEGORY_ICONS[featured.category] || '🎓';
@@ -235,7 +235,7 @@ function renderGrid() {
   if (!grid) return;
 
   const filtered = getFiltered();
-  const registeredEvents = Storage.get('registered_events', []);
+  const registeredEvents = Storage.getUniqueIds('registered_events');
 
   // Update heading and count
   if (headingEl) {
@@ -315,7 +315,7 @@ function renderMyRegistrations() {
   const section = $('#my-registrations-section');
   if (!list) return;
 
-  const registeredIds = Storage.get('registered_events', []);
+  const registeredIds = Storage.getUniqueIds('registered_events');
   const myEvents = ALL_EVENTS.filter(e => registeredIds.includes(e.id));
 
   if (myEvents.length === 0) {
@@ -353,7 +353,7 @@ function openModal(eventId) {
   const backdrop  = $('#event-modal-backdrop');
   const gradient  = CATEGORY_GRADIENTS[ev.category] || CATEGORY_GRADIENTS.Technical;
   const icon      = CATEGORY_ICONS[ev.category] || '🎓';
-  const registeredEvents = Storage.get('registered_events', []);
+  const registeredEvents = Storage.getUniqueIds('registered_events');
   const isRegistered = registeredEvents.includes(ev.id);
 
   // Cover
@@ -471,7 +471,7 @@ function registerEvent(eventId) {
   const ev = ALL_EVENTS.find(e => e.id === eventId);
   if (!ev) return;
 
-  const registeredEvents = Storage.get('registered_events', []);
+  const registeredEvents = Storage.getUniqueIds('registered_events');
   if (registeredEvents.includes(eventId)) {
     Toast.show('You are already registered for this event.', 'info');
     return;
@@ -487,33 +487,6 @@ function registerEvent(eventId) {
   renderGrid();
   renderMyRegistrations();
   if (openEventId === eventId) openModal(eventId);
-}
-
-// ── Live clock ──────────────────────────────────────────────
-function startLiveClock() {
-  const clockEl = $('#live-clock');
-  if (!clockEl) return;
-  const update = () => {
-    clockEl.textContent = new Date().toLocaleTimeString('en-IN', {
-      hour: '2-digit', minute: '2-digit', hour12: true,
-    });
-  };
-  update();
-  setInterval(update, 1000);
-}
-
-// ── Render student info in navbar/sidebar ───────────────────
-function renderStudentInfo() {
-  const sidebarName = $('#sidebar-user-name');
-  const sidebarId   = $('#sidebar-user-id');
-  if (sidebarName) sidebarName.textContent = STUDENT.name;
-  if (sidebarId)   sidebarId.textContent   = STUDENT.rollNo;
-
-  $$('.navbar__avatar-initials').forEach(el => { el.textContent = STUDENT.initials; });
-  const navName = $('#navbar-student-name');
-  const navRole = $('#navbar-student-role');
-  if (navName) navName.textContent = STUDENT.name;
-  if (navRole) navRole.textContent = `${STUDENT.branch}, ${STUDENT.year}`;
 }
 
 // ── Attach all event handlers ───────────────────────────────
@@ -602,13 +575,11 @@ function attachHandlers() {
 // ── Public initializer ──────────────────────────────────────
 export function initEvents() {
   try {
-    renderStudentInfo();
     renderFilters();
     renderFeatured();
     renderGrid();
     renderMyRegistrations();
     attachHandlers();
-    startLiveClock();
   } catch (err) {
     console.error('[Events] Initialization error:', err);
   }
