@@ -7,13 +7,13 @@
 import { Storage } from '../utils/storage.js';
 
 export const DEFAULT_STUDENT = {
-  name: 'Priya Sharma',
-  initials: 'PS',
+  name: 'userName',
+  initials: 'UN',
   rollNo: '2200980100047',
   branch: 'Computer Science & Engineering',
   year: '3rd Year',
   semester: '5th Semester',
-  email: 'priya.sharma.demo@niet.ac.in',
+  email: 'username.demo@niet.ac.in',
   college: 'NIET — Noida Institute of Engineering & Technology',
   avatar: null,
 };

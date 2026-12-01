@@ -7,13 +7,15 @@ import { initTheme } from './components/theme.js';
 import { initNavbar } from './components/navbar.js';
 import { initGlobalSearch } from './components/global-search.js';
 import { initNotifications } from './components/notifications.js';
+import { initAIChat } from './components/ai-chat.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Always initialize theme, navbar, global search, and notifications (shared across pages)
+  // Always initialize theme, navbar, global search, notifications, and AI chat (shared across pages)
   initTheme();
   initNavbar();
   initGlobalSearch();
   initNotifications();
+  initAIChat();
 
   // Page-specific initialization based on body data attribute
   const page = document.body.dataset.page;
